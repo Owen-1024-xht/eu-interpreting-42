@@ -312,6 +312,65 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.8;margin-top:40px;text-
     padding:20px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .complete-card{padding:20px 16px 17px}
 }
+
+/* ===== upgrade 2026-12-23: workspace ===== */
+.topnav{display:flex;gap:6px;align-items:center;margin:0 0 14px;flex-wrap:wrap}
+.topnav .brand{font-family:var(--serif);font-weight:700;font-size:17px;margin-right:auto;color:var(--ink)}
+.topnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:14px}
+.topnav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.dash .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.dash .card b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1}
+.dash .card span{color:var(--muted);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.panel h3{margin:0 0 10px;font-size:15px;letter-spacing:.02em}
+.panel .empty{color:var(--muted);font-size:14px;line-height:1.7}
+.continue-btn{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:var(--blue-soft);border-radius:12px;padding:14px 16px;color:var(--ink);font-size:15px}
+.act-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:var(--ink)}
+.act-item:first-of-type{border-top:0}
+.act-item small{color:var(--muted);white-space:nowrap}
+.entryrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.entryrow button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;color:var(--ink)}
+.entryrow b{display:block;font-size:16px;margin-bottom:4px}
+.entryrow span{color:var(--muted);font-size:13px}
+.nb-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.nb-tools .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;color:var(--ink);font-size:14px}
+.nb-tools .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nb-tools input,.nb-tools select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;min-height:36px}
+.nb-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;cursor:pointer}
+.nb-item .nb-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.nb-item .nb-quote{font-size:15.5px;line-height:1.65}
+.nb-item .nb-note{margin-top:6px;color:var(--ink);background:var(--gold-soft);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.6}
+.nb-item .nb-actions{display:flex;gap:8px;margin-top:10px}
+.nb-item .nb-actions button{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}
+.nb-item .nb-actions button.starred{color:var(--gold);border-color:var(--gold)}
+.tag{border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+#dictCard{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100vw - 24px));max-height:62vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-hover);padding:18px 20px}
+#dictCard.show{display:block}
+#dictCard h4{margin:0;font-family:var(--serif);font-size:24px}
+#dictCard .phon{color:var(--muted);font-size:14px;margin:2px 0 8px}
+#dictCard .pos{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.04em;margin:12px 0 4px}
+#dictCard ol{margin:4px 0;padding-left:20px;line-height:1.65;font-size:14.5px}
+#dictCard .ex{color:var(--muted);font-style:italic}
+#dictCard .dict-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#dictCard .dict-actions button,#dictCard .dict-actions a{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink);text-decoration:none}
+#dictCard .dict-actions .primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+#dictClose{position:absolute;top:10px;right:12px;border:0;background:none;font-size:18px;color:var(--muted)}
+#sidePanel{display:none}
+@media(min-width:1100px){
+  .wrap{max-width:1240px}
+  #detail[style*="block"]{display:grid!important;grid-template-columns:190px minmax(0,1fr) 270px;column-gap:28px;align-items:start}
+  #detail .backbar,#detail #dtitle,#detail #dmeta{grid-column:1/-1}
+  #detail .secnav{grid-column:1;position:sticky;top:18px;display:flex;flex-direction:column;gap:2px}
+  #detail #annoHint,#detail #dbody,#detail #notesBox,#detail #completeBox,#detail .prevnext{grid-column:2}
+  #sidePanel{display:block;grid-column:3;position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  #sidePanel h3{margin:0 0 8px;font-size:14px}
+  #sidePanel .sp-item{font-size:13.5px;line-height:1.6;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+  #sidePanel .sp-item:first-of-type{border-top:0}
+  #sidePanel .sp-empty{color:var(--muted);font-size:13.5px;line-height:1.7}
+  #sidePanel a{color:var(--blue)}
+}
+@media(max-width:640px){.dash{grid-template-columns:repeat(2,1fr)}.entryrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -359,12 +418,17 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.8;margin-top:40px;text-
     <article id="dbody"></article>
     <div id="notesBox"></div>
     <div id="completeBox"></div>
+    <aside id="sidePanel"></aside>
     <div class="prevnext">
       <button id="prevBtn"></button>
       <button id="nextBtn"></button>
     </div>
   </div>
 </div>
+
+<div id="nbview" style="display:none"></div>
+<div id="vocabview" style="display:none"></div>
+<div id="dictCard" role="dialog" aria-label="词典"></div>
 <button id="topBtn" aria-label="回到顶部">↑</button>
 <button id="clearHlBtn">清除搜索高亮 ✕</button>
 <div id="selBar" role="toolbar" aria-label="划线与批注">
@@ -374,6 +438,8 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.8;margin-top:40px;text-
   <button class="dot c-pink" data-color="pink" aria-label="粉色高亮" title="粉色高亮"></button>
   <span class="sel-div"></span>
   <button id="selNoteBtn">✎ 批注</button>
+  <span class="sel-div"></span>
+  <button id="selDictBtn">查词</button>
 </div>
 <div id="annoOverlay">
   <div id="annoPanel" role="dialog" aria-modal="true" aria-label="批注">
@@ -497,6 +563,7 @@ function open(i, fromSearch){
   $('nextBtn').innerHTML = nx ? '<span class="dir">下一篇 →</span>' + esc(nx.title) : '<span class="dir">下一篇 →</span>已经是最后一篇';
   renderNotes(d);
   renderComplete(d);
+  if(window.__onOpenArticle) window.__onOpenArticle(d);
   window.scrollTo(0,0);
   updateTop();
 }
@@ -570,12 +637,12 @@ $('topBtn').addEventListener('click', function(){ window.scrollTo({top:0, behavi
 
 /* ---------- progress + annotations (localStorage, per device/browser) ---------- */
 var LS_KEY = 'eu-interpreting-61-progress-v1';
-var store = {done:{}, notes:{}};
+var store = {done:{}, notes:{}, vocab:{}, recent:[]};
 function loadStore(){
   try{
     var raw = localStorage.getItem(LS_KEY);
     if(raw){ var p = JSON.parse(raw);
-      if(p && typeof p === 'object'){ store.done = p.done || {}; store.notes = p.notes || {}; } }
+      if(p && typeof p === 'object'){ store.done = p.done || {}; store.notes = p.notes || {}; store.vocab = p.vocab || {}; store.recent = p.recent || []; } }
   }catch(e){}
 }
 function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
@@ -729,7 +796,7 @@ function addAnno(color, note){
     start: pendingSel.start, end: pendingSel.end, quote: pendingSel.quote,
     prefix: full.slice(Math.max(0, pendingSel.start - 30), pendingSel.start),
     suffix: full.slice(pendingSel.end, pendingSel.end + 30),
-    color: color, note: note || ''
+    color: color, note: note || '', createdAt: Date.now(), updatedAt: Date.now(), starred: false
   };
   if(!store.notes[d.n]) store.notes[d.n] = [];
   store.notes[d.n].push(a);
@@ -884,7 +951,7 @@ $('annoSave').addEventListener('click', function(){
     addAnno(editorColor, note);
     showToast(note ? '批注已保存' : '已划线高亮');
   } else if(panelMode === 'edit' && editingAnno){
-    editingAnno.note = note; editingAnno.color = editorColor;
+    editingAnno.note = note; editingAnno.color = editorColor; editingAnno.updatedAt = Date.now();
     saveStore(); refreshArticle(); renderNotes(DATA[cur]); renderList();
     showToast('批注已保存');
   }
@@ -918,6 +985,331 @@ $('dbody').addEventListener('click', function(e){
 loadStore();
 updateCounts();
 renderList();
+
+/* ===== upgrade 2026-12-23: workspace (dashboard / notebook / vocab / dictionary) ===== */
+(function(){
+  function fmtTime(t){ if(!t) return '旧记录'; var d=new Date(t);
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+
+           String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  function articleOf(n){ return DATA.filter(function(d){return d.n===n;})[0]; }
+  function allNotes(){
+    var out=[];
+    Object.keys(store.notes).forEach(function(n){
+      (store.notes[n]||[]).forEach(function(a){
+        out.push({kind:a.note?'annotation':'highlight', n:+n, a:a, time:a.createdAt||0});
+      });
+    });
+    Object.keys(store.vocab).forEach(function(k){
+      var v=store.vocab[k];
+      out.push({kind:'vocab', n:v.n, v:v, time:v.createdAt||0});
+    });
+    return out.sort(function(x,y){return y.time-x.time;});
+  }
+  function noteCount(){ return allNotes().length; }
+
+  /* ----- top nav + dashboard injection ----- */
+  var wrap=document.querySelector('.wrap');
+  var nav=document.createElement('nav'); nav.className='topnav';
+  nav.innerHTML='<span class="brand">EU 交传学习工作台</span>'+
+    '<button data-view="home" class="on">文章库</button>'+
+    '<button data-view="notebook">My Notebook</button>'+
+    '<button data-view="vocab">Vocabulary</button>';
+  wrap.insertBefore(nav, wrap.firstChild);
+  var dash=document.createElement('div'); dash.id='dashboard';
+  var listview=$('listview');
+  listview.insertBefore(dash, listview.querySelector('.toolbar'));
+
+  function renderDashboard(){
+    var total=DATA.length, done=DATA.filter(isDone).length;
+    var rate=total?Math.round(done/total*100):0;
+    var recent=(store.recent||[]).filter(function(r){return articleOf(r.n);});
+    var cont=recent[0];
+    var acts=allNotes().slice(0,5);
+    var html='<div class="dash">'+
+      '<div class="card"><b>'+total+'</b><span>文章总数</span></div>'+
+      '<div class="card"><b>'+done+'</b><span>已完成</span></div>'+
+      '<div class="card"><b>'+rate+'%</b><span>完成率</span></div>'+
+      '<div class="card"><b>'+noteCount()+'</b><span>笔记总数（划线+批注+词汇）</span></div></div>';
+    html+='<div class="panel"><h3>继续学习 Continue Learning</h3>';
+    if(cont){ var d=articleOf(cont.n);
+      html+='<button class="continue-btn" id="continueBtn"><span>'+cont.n+'. '+esc(d.title)+'</span><span>'+(isDone(d)?'已听 ✓':'待听')+' · '+fmtTime(cont.time)+' →</span></button>';
+    } else html+='<p class="empty">还没有阅读记录，从下方文章库挑一篇开始吧。</p>';
+    html+='</div>';
+    html+='<div class="entryrow">'+
+      '<button id="goNotebook"><b>My Notebook 个人笔记库</b><span>全部划线、批注与收藏词汇自动汇总 · 共 '+noteCount()+' 条</span></button>'+
+      '<button id="goVocab"><b>Vocabulary Collection 词汇库</b><span>查词收藏的单词与短语 · 共 '+Object.keys(store.vocab).length+' 个</span></button></div>';
+    html+='<div class="panel"><h3>最近动态 Recent Activity</h3>';
+    if(!acts.length && !recent.length) html+='<p class="empty">划线、批注、收藏词汇后，这里会显示最近的学习痕迹。</p>';
+    recent.slice(0,3).forEach(function(r){ var d=articleOf(r.n);
+      html+='<button class="act-item" data-open="'+r.n+'"><span>读过 · '+r.n+'. '+esc(d.title)+'</span><small>'+fmtTime(r.time)+'</small></button>'; });
+    acts.forEach(function(it){ var d=articleOf(it.n); if(!d) return;
+      var label=it.kind==='vocab'?('收藏词汇 · '+esc(it.v.word)):((it.kind==='annotation'?'批注':'划线')+' · '+esc((it.a.quote||'').slice(0,40)));
+      html+='<button class="act-item" data-open="'+it.n+'"><span>'+label+'</span><small>'+esc(d.title.slice(0,18))+' · '+fmtTime(it.time)+'</small></button>'; });
+    html+='<p style="margin:12px 0 0"><button id="exportBtn" style="border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;color:var(--muted);font-size:13px">导出学习数据 JSON</button> '+
+      '<label style="border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:13px;cursor:pointer">导入<input id="importFile" type="file" accept=".json" style="display:none"></label></p>';
+    html+='</div>';
+    dash.innerHTML=html;
+    var cb=$('continueBtn'); if(cb) cb.addEventListener('click',function(){ open(cont.n-1); });
+    $('goNotebook').addEventListener('click',function(){ showView('notebook'); });
+    $('goVocab').addEventListener('click',function(){ showView('vocab'); });
+    Array.prototype.forEach.call(dash.querySelectorAll('[data-open]'),function(el){
+      el.addEventListener('click',function(){ open(+el.getAttribute('data-open')-1); }); });
+    $('exportBtn').addEventListener('click',function(){
+      var blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+      a.download='eu-interpreting-learning-data.json'; a.click(); URL.revokeObjectURL(a.href);
+    });
+    $('importFile').addEventListener('change',function(){
+      var f=this.files[0]; if(!f) return;
+      var rd=new FileReader();
+      rd.onload=function(){ try{ var p=JSON.parse(rd.result);
+        if(p&&typeof p==='object'){ store.done=p.done||{}; store.notes=p.notes||{}; store.vocab=p.vocab||{}; store.recent=p.recent||[];
+          saveStore(); updateCounts(); renderList(); renderDashboard(); showToast('学习数据已导入'); }
+      }catch(e){ showToast('导入失败：文件格式不对'); } };
+      rd.readAsText(f);
+    });
+  }
+
+  /* ----- view switching ----- */
+  function showView(v){
+    $('listview').style.display = v==='home' ? 'block' : 'none';
+    $('detail').style.display = 'none';
+    $('nbview').style.display = v==='notebook' ? 'block' : 'none';
+    $('vocabview').style.display = v==='vocab' ? 'block' : 'none';
+    Array.prototype.forEach.call(nav.querySelectorAll('button'),function(b){
+      b.classList.toggle('on', b.getAttribute('data-view')===v); });
+    if(v==='home') renderDashboard();
+    if(v==='notebook') renderNotebook();
+    if(v==='vocab') renderVocab();
+    window.scrollTo(0,0);
+  }
+  Array.prototype.forEach.call(nav.querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){ showView(b.getAttribute('data-view')); }); });
+  $('back').addEventListener('click',function(){ renderDashboard(); });
+
+  /* ----- notebook ----- */
+  var nbFilter='all', nbQuery='', nbArticle='all', nbStarOnly=false;
+  function renderNotebook(){
+    var items=allNotes().filter(function(it){
+      if(nbFilter!=='all' && it.kind!==nbFilter) return false;
+      if(nbArticle!=='all' && it.n!==+nbArticle) return false;
+      var starred = it.kind==='vocab' ? it.v.starred : it.a.starred;
+      if(nbStarOnly && !starred) return false;
+      if(nbQuery){ var hay=(it.kind==='vocab'?(it.v.word+' '+(it.v.definition||'')):(it.a.quote+' '+(it.a.note||''))).toLowerCase();
+        if(hay.indexOf(nbQuery.toLowerCase())<0) return false; }
+      return true;
+    });
+    var arts={}; allNotes().forEach(function(it){ arts[it.n]=1; });
+    var opts='<option value="all">全部文章</option>'+Object.keys(arts).sort(function(a,b){return a-b;}).map(function(n){
+      var d=articleOf(+n); return '<option value="'+n+'"'+(nbArticle===String(n)?' selected':'')+'>'+n+'. '+esc(d?d.title:'')+'</option>'; }).join('');
+    function chip(f,label){ return '<button class="chip'+(nbFilter===f?' on':'')+'" data-nbf="'+f+'">'+label+'</button>'; }
+    var html='<div class="panel" style="margin-top:0"><h3 style="font-size:20px;font-family:var(--serif)">My Notebook 个人笔记库</h3>'+
+      '<p class="empty">所有文章中的划线、批注和收藏词汇会自动汇总到这里。点任意一条，跳回原文对应位置。</p>'+
+      '<div class="nb-tools">'+chip('all','All Notes')+chip('highlight','Highlights')+chip('annotation','Annotations')+chip('vocab','Vocabulary')+
+      '<button class="chip'+(nbStarOnly?' on':'')+'" id="nbStar">★ 收藏</button>'+
+      '<select id="nbArticle">'+opts+'</select>'+
+      '<input id="nbQ" type="search" placeholder="搜索笔记内容" value="'+esc(nbQuery)+'"></div>'+
+      '<p class="empty">共 '+items.length+' 条</p></div>';
+    if(!items.length) html+='<div class="panel"><p class="empty">还没有符合条件的笔记。在文章里选中文字划线、写批注，或查词收藏，就会自动出现在这里。</p></div>';
+    items.forEach(function(it,idx){
+      var d=articleOf(it.n); if(!d) return;
+      var starred = it.kind==='vocab' ? it.v.starred : it.a.starred;
+      var typeLabel = it.kind==='vocab'?'词汇':(it.kind==='annotation'?'批注':'划线');
+      html+='<div class="nb-item" data-idx="'+idx+'"><div class="nb-meta"><span class="tag">'+typeLabel+'</span>'+
+        '<span>'+it.n+'. '+esc(d.title)+'</span><span>'+fmtTime(it.time)+'</span>'+(starred?'<span>★</span>':'')+'</div>';
+      if(it.kind==='vocab'){
+        html+='<div class="nb-quote"><b>'+esc(it.v.word)+'</b> '+(it.v.phonetic?esc(it.v.phonetic):'')+
+          (it.v.partOfSpeech?' · <i>'+esc(it.v.partOfSpeech)+'</i>':'')+'</div>'+
+          (it.v.definition?'<div class="nb-quote" style="font-size:14px">'+esc(it.v.definition)+'</div>':'')+
+          (it.v.example?'<div class="nb-quote" style="font-size:14px;color:var(--muted)">“'+esc(it.v.example)+'”</div>':'');
+      } else {
+        html+='<div class="nb-quote">'+esc(it.a.quote)+'</div>'+
+          (it.a.note?'<div class="nb-note">✎ '+esc(it.a.note)+'</div>':'');
+      }
+      html+='<div class="nb-actions"><button data-act="star" class="'+(starred?'starred':'')+'">'+(starred?'★ 已收藏':'☆ 收藏')+'</button>'+
+        (it.kind!=='vocab'?'<button data-act="edit">编辑批注</button>':'')+
+        '<button data-act="del">删除</button></div></div>';
+    });
+    $('nbview').innerHTML=html;
+    Array.prototype.forEach.call($('nbview').querySelectorAll('[data-nbf]'),function(b){
+      b.addEventListener('click',function(){ nbFilter=b.getAttribute('data-nbf'); renderNotebook(); }); });
+    $('nbStar').addEventListener('click',function(){ nbStarOnly=!nbStarOnly; renderNotebook(); });
+    $('nbArticle').addEventListener('change',function(){ nbArticle=this.value; renderNotebook(); });
+    $('nbQ').addEventListener('input',function(){ nbQuery=this.value; var pos=this.selectionStart; renderNotebook();
+      var q=$('nbQ'); q.focus(); q.setSelectionRange(pos,pos); });
+    Array.prototype.forEach.call($('nbview').querySelectorAll('.nb-item'),function(el){
+      var it=items[+el.getAttribute('data-idx')];
+      el.addEventListener('click',function(ev){
+        var act=ev.target.getAttribute && ev.target.getAttribute('data-act');
+        if(act){ ev.stopPropagation(); nbAction(it,act); return; }
+        locate(it);
+      });
+    });
+  }
+  function nbAction(it,act){
+    if(act==='star'){
+      if(it.kind==='vocab') it.v.starred=!it.v.starred; else it.a.starred=!it.a.starred;
+      saveStore(); renderNotebook(); renderDashboard(); return;
+    }
+    if(act==='edit'){
+      var t=prompt('编辑批注（留空则只保留划线）', it.a.note||'');
+      if(t===null) return;
+      it.a.note=t.trim(); it.a.updatedAt=Date.now(); saveStore(); renderNotebook(); showToast('批注已保存'); return;
+    }
+    if(act==='del'){
+      if(!confirm('删除这条笔记？')) return;
+      if(it.kind==='vocab') delete store.vocab[it.v.word.toLowerCase()];
+      else { store.notes[it.n]=(store.notes[it.n]||[]).filter(function(a){return String(a.id)!==String(it.a.id);});
+             if(!store.notes[it.n].length) delete store.notes[it.n]; }
+      saveStore(); renderNotebook(); renderDashboard(); renderList(); showToast('已删除');
+    }
+  }
+  function locate(it){
+    showView('home');
+    open(it.n-1);
+    setTimeout(function(){
+      if(it.kind==='vocab'){ searchHl=true; highlightIn($('dbody'), it.v.word); updateClearHl(); }
+      else jumpToAnno(it.a.id);
+    },120);
+  }
+
+  /* ----- vocabulary ----- */
+  var vocabQuery='';
+  function renderVocab(){
+    var words=Object.keys(store.vocab).map(function(k){return store.vocab[k];})
+      .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);})
+      .filter(function(v){ return !vocabQuery || (v.word+' '+(v.definition||'')).toLowerCase().indexOf(vocabQuery.toLowerCase())>=0; });
+    var html='<div class="panel" style="margin-top:0"><h3 style="font-size:20px;font-family:var(--serif)">Vocabulary Collection 词汇库</h3>'+
+      '<p class="empty">查词时点「收藏」加入这里。点任意一条跳回原文语境。</p>'+
+      '<div class="nb-tools"><input id="vocabQ" type="search" placeholder="搜索词汇 / 释义" value="'+esc(vocabQuery)+'"></div>'+
+      '<p class="empty">共 '+words.length+' 个</p></div>';
+    if(!words.length) html+='<div class="panel"><p class="empty">还没有收藏的词汇。在文章里选中英文单词，点工具条上的「查词」，再点「收藏」即可。</p></div>';
+    words.forEach(function(v,idx){
+      var d=articleOf(v.n);
+      html+='<div class="nb-item" data-idx="'+idx+'"><div class="nb-meta"><span class="tag">词汇</span>'+
+        (d?'<span>'+v.n+'. '+esc(d.title)+'</span>':'')+'<span>'+fmtTime(v.createdAt)+'</span>'+(v.starred?'<span>★</span>':'')+'</div>'+
+        '<div class="nb-quote"><b>'+esc(v.word)+'</b> '+(v.phonetic?esc(v.phonetic):'')+
+        (v.partOfSpeech?' · <i>'+esc(v.partOfSpeech)+'</i>':'')+'</div>'+
+        (v.definition?'<div class="nb-quote" style="font-size:14px">'+esc(v.definition)+'</div>':'')+
+        (v.example?'<div class="nb-quote" style="font-size:14px;color:var(--muted)">“'+esc(v.example)+'”</div>':'')+
+        '<div class="nb-actions"><button data-act="star" class="'+(v.starred?'starred':'')+'">'+(v.starred?'★ 已收藏':'☆ 收藏')+'</button>'+
+        '<button data-act="del">取消收藏</button></div></div>';
+    });
+    $('vocabview').innerHTML=html;
+    $('vocabQ').addEventListener('input',function(){ vocabQuery=this.value; var pos=this.selectionStart; renderVocab();
+      var q=$('vocabQ'); q.focus(); q.setSelectionRange(pos,pos); });
+    Array.prototype.forEach.call($('vocabview').querySelectorAll('.nb-item'),function(el){
+      var v=words[+el.getAttribute('data-idx')];
+      el.addEventListener('click',function(ev){
+        var act=ev.target.getAttribute && ev.target.getAttribute('data-act');
+        if(act==='star'){ ev.stopPropagation(); v.starred=!v.starred; saveStore(); renderVocab(); return; }
+        if(act==='del'){ ev.stopPropagation(); if(!confirm('取消收藏「'+v.word+'」？')) return;
+          delete store.vocab[v.word.toLowerCase()]; saveStore(); renderVocab(); renderDashboard(); showToast('已取消收藏'); return; }
+        locate({kind:'vocab', n:v.n, v:v});
+      });
+    });
+  }
+
+  /* ----- dictionary ----- */
+  var dictWord='', dictData=null;
+  function oxfordUrl(w){ return 'https://www.oxfordlearnersdictionaries.com/definition/english/'+encodeURIComponent(w.toLowerCase().replace(/\s+/g,'-')); }
+  function sentenceOf(quote){
+    var d=DATA[cur]; if(!d) return quote;
+    var t=d.text||'', i=t.toLowerCase().indexOf(quote.toLowerCase());
+    if(i<0) return quote;
+    var a=Math.max(t.lastIndexOf('.',i),t.lastIndexOf('。',i),t.lastIndexOf('\n',i))+1;
+    var b=t.indexOf('.',i+quote.length); if(b<0) b=Math.min(t.length,i+quote.length+120); else b+=1;
+    return t.slice(a,b).replace(/\s+/g,' ').trim().slice(0,300);
+  }
+  function showDict(html){ var c=$('dictCard'); c.innerHTML='<button id="dictClose" aria-label="关闭">✕</button>'+html; c.classList.add('show');
+    $('dictClose').addEventListener('click',hideDict); }
+  function hideDict(){ $('dictCard').classList.remove('show'); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hideDict(); });
+  document.addEventListener('click',function(e){
+    var c=$('dictCard');
+    if(c.classList.contains('show') && !c.contains(e.target) && e.target.id!=='selDictBtn') hideDict();
+  });
+  function lookup(word){
+    dictWord=word; dictData=null;
+    showDict('<h4>'+esc(word)+'</h4><p class="phon">查询中…</p>');
+    fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word.toLowerCase()))
+      .then(function(r){ if(!r.ok) throw new Error('nf'); return r.json(); })
+      .then(function(data){
+        var e=data[0]; if(!e) throw new Error('nf');
+        var phon=e.phonetic||'';
+        if(!phon && e.phonetics){ for(var i=0;i<e.phonetics.length;i++){ if(e.phonetics[i].text){ phon=e.phonetics[i].text; break; } } }
+        var audio=''; if(e.phonetics){ for(var j=0;j<e.phonetics.length;j++){ if(e.phonetics[j].audio){ audio=e.phonetics[j].audio; break; } } }
+        var firstDef='', firstPos='', firstEx='';
+        var html='<h4>'+esc(e.word)+'</h4><p class="phon">'+esc(phon)+(audio?' <button id="dictAudio" style="border:0;background:none;cursor:pointer">🔊</button>':'')+'</p>';
+        (e.meanings||[]).slice(0,3).forEach(function(m){
+          html+='<p class="pos">'+esc(m.partOfSpeech)+'</p><ol>';
+          (m.definitions||[]).slice(0,3).forEach(function(df){
+            html+='<li>'+esc(df.definition)+(df.example?'<br><span class="ex">“'+esc(df.example)+'”</span>':'')+'</li>';
+            if(!firstDef){ firstDef=df.definition; firstPos=m.partOfSpeech; firstEx=df.example||''; }
+          });
+          html+='</ol>';
+        });
+        var saved=!!store.vocab[word.toLowerCase()];
+        html+='<div class="dict-actions"><button class="primary" id="dictSave">'+(saved?'已收藏 ✓（点击更新）':'收藏到词汇库')+'</button>'+
+          '<a href="'+oxfordUrl(word)+'" target="_blank" rel="noopener">Oxford 官方词条 ↗</a></div>'+
+          '<p class="phon" style="margin-top:10px">释义来源：Free Dictionary API（Wiktionary）；Oxford 内容请点官方链接核对。</p>';
+        dictData={word:e.word, phonetic:phon, partOfSpeech:firstPos, definition:firstDef, example:firstEx};
+        showDict(html);
+        var ab=$('dictAudio'); if(ab) ab.addEventListener('click',function(){ new Audio(audio).play(); });
+        $('dictSave').addEventListener('click',saveVocab);
+      })
+      .catch(function(){
+        showDict('<h4>'+esc(word)+'</h4><p class="phon">备用词典里没查到这个词/短语（生僻词、专有名词或短语常见）。</p>'+
+          '<div class="dict-actions"><button class="primary" id="dictSave">仍收藏到词汇库</button>'+
+          '<a href="'+oxfordUrl(word)+'" target="_blank" rel="noopener">去 Oxford 官方词条查 ↗</a></div>');
+        dictData={word:word, phonetic:'', partOfSpeech:'', definition:'', example:''};
+        $('dictSave').addEventListener('click',saveVocab);
+      });
+  }
+  function saveVocab(){
+    if(!dictData) return;
+    var d=DATA[cur], key=dictData.word.toLowerCase(), old=store.vocab[key];
+    store.vocab[key]={word:dictData.word, phonetic:dictData.phonetic, partOfSpeech:dictData.partOfSpeech,
+      definition:dictData.definition, example:sentenceOf(dictWord)||dictData.example,
+      n:d?d.n:null, starred:old?old.starred:false,
+      createdAt:old?old.createdAt:Date.now(), updatedAt:Date.now(), source:'Free Dictionary API + Oxford link'};
+    saveStore(); renderDashboard();
+    showToast(old?'词汇记录已更新':'已收藏到词汇库 ✓');
+    hideDict();
+  }
+  $('selDictBtn').addEventListener('click',function(){
+    if(!pendingSel) return;
+    var w=pendingSel.quote.trim().replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,'');
+    hideSelBar();
+    if(!w || !/[A-Za-z]/.test(w)){ showToast('请选择英文单词或短语查词'); return; }
+    if(w.split(/\s+/).length>4){ showToast('查词请选择单词或短语（4 个词以内）'); return; }
+    lookup(w);
+  });
+
+  /* ----- side panel + recent + dashboard refresh hooks ----- */
+  function renderSide(d){
+    var sp=$('sidePanel'); if(!sp) return;
+    var notes=notesOf(d.n);
+    var html='<h3>本篇学习面板</h3><p class="sp-empty">'+(isDone(d)?'已听 ✓':'待听')+' · 本篇笔记 '+notes.length+' 条<br>选中英文单词点「查词」可查词典并收藏。</p>';
+    if(notes.length){
+      html+=notes.slice().reverse().slice(0,8).map(function(a){
+        return '<div class="sp-item" data-jump="'+a.id+'">'+(a.note?'✎ ':'')+esc(a.quote.slice(0,60))+'</div>'; }).join('');
+    }
+    sp.innerHTML=html;
+    Array.prototype.forEach.call(sp.querySelectorAll('[data-jump]'),function(el){
+      el.addEventListener('click',function(){ jumpToAnno(el.getAttribute('data-jump')); }); });
+  }
+  window.__onOpenArticle=function(d){
+    store.recent=(store.recent||[]).filter(function(r){return r.n!==d.n;});
+    store.recent.unshift({n:d.n, time:Date.now()});
+    store.recent=store.recent.slice(0,20);
+    saveStore(); renderSide(d);
+  };
+  var _renderNotes=renderNotes;
+  renderNotes=function(d){ _renderNotes(d); renderSide(d); };
+  renderDashboard();
+})();
+
 </script>
 </body>
 </html>
