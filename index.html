@@ -324,7 +324,7 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.8;margin-top:40px;text-
 .dash .card span{color:var(--muted);font-size:13px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
 .panel h3{margin:0 0 10px;font-size:15px;letter-spacing:.02em}
-.panel .empty{color:var(--muted);font-size:14px;line-height:1.7}
+.panel .panel-note{color:var(--muted);font-size:14px;line-height:1.7}
 .continue-btn{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:var(--blue-soft);border-radius:12px;padding:14px 16px;color:var(--ink);font-size:15px}
 .act-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:var(--ink)}
 .act-item:first-of-type{border-top:0}
@@ -500,7 +500,7 @@ function renderList(){
     else if(filter==='heard') msg = '还没有已听的篇目。<br>听完一篇后，在文章结尾点「完成」，它就会归到这里。';
     else if(filter==='unheard') msg = '全部听完了。<br>65 篇都已归入「已听」，可以去那里复习划线和批注。';
     else msg = '没有篇目。';
-    $('list').innerHTML = '<div class="empty">' + msg + '</div>';
+    $('list').innerHTML = '<div class="panel-note">' + msg + '</div>';
     return;
   }
   $('list').innerHTML = rows.map(function(d){
@@ -1033,13 +1033,13 @@ renderList();
     html+='<div class="panel"><h3>继续学习 Continue Learning</h3>';
     if(cont){ var d=articleOf(cont.n);
       html+='<button class="continue-btn" id="continueBtn"><span>'+cont.n+'. '+esc(d.title)+'</span><span>'+(isDone(d)?'已听 ✓':'待听')+' · '+fmtTime(cont.time)+' →</span></button>';
-    } else html+='<p class="empty">还没有阅读记录，从下方文章库挑一篇开始吧。</p>';
+    } else html+='<p class="panel-note">还没有阅读记录，从下方文章库挑一篇开始吧。</p>';
     html+='</div>';
     html+='<div class="entryrow">'+
       '<button id="goNotebook"><b>My Notebook 个人笔记库</b><span>全部划线、批注与收藏词汇自动汇总 · 共 '+noteCount()+' 条</span></button>'+
       '<button id="goVocab"><b>Vocabulary Collection 词汇库</b><span>查词收藏的单词与短语 · 共 '+Object.keys(store.vocab).length+' 个</span></button></div>';
     html+='<div class="panel"><h3>最近动态 Recent Activity</h3>';
-    if(!acts.length && !recent.length) html+='<p class="empty">划线、批注、收藏词汇后，这里会显示最近的学习痕迹。</p>';
+    if(!acts.length && !recent.length) html+='<p class="panel-note">划线、批注、收藏词汇后，这里会显示最近的学习痕迹。</p>';
     recent.slice(0,3).forEach(function(r){ var d=articleOf(r.n);
       html+='<button class="act-item" data-open="'+r.n+'"><span>读过 · '+r.n+'. '+esc(d.title)+'</span><small>'+fmtTime(r.time)+'</small></button>'; });
     acts.forEach(function(it){ var d=articleOf(it.n); if(!d) return;
@@ -1104,13 +1104,13 @@ renderList();
       var d=articleOf(+n); return '<option value="'+n+'"'+(nbArticle===String(n)?' selected':'')+'>'+n+'. '+esc(d?d.title:'')+'</option>'; }).join('');
     function chip(f,label){ return '<button class="chip'+(nbFilter===f?' on':'')+'" data-nbf="'+f+'">'+label+'</button>'; }
     var html='<div class="panel" style="margin-top:0"><h3 style="font-size:20px;font-family:var(--serif)">My Notebook 个人笔记库</h3>'+
-      '<p class="empty">所有文章中的划线、批注和收藏词汇会自动汇总到这里。点任意一条，跳回原文对应位置。</p>'+
+      '<p class="panel-note">所有文章中的划线、批注和收藏词汇会自动汇总到这里。点任意一条，跳回原文对应位置。</p>'+
       '<div class="nb-tools">'+chip('all','All Notes')+chip('highlight','Highlights')+chip('annotation','Annotations')+chip('vocab','Vocabulary')+
-      '<button class="chip'+(nbStarOnly?' on':'')+'" id="nbStar">★ 收藏</button>'+
+      '<button class="chip'+(nbStarOnly?' on':'')+'" id="nbStar">★ 星标</button>'+
       '<select id="nbArticle">'+opts+'</select>'+
       '<input id="nbQ" type="search" placeholder="搜索笔记内容" value="'+esc(nbQuery)+'"></div>'+
-      '<p class="empty">共 '+items.length+' 条</p></div>';
-    if(!items.length) html+='<div class="panel"><p class="empty">还没有符合条件的笔记。在文章里选中文字划线、写批注，或查词收藏，就会自动出现在这里。</p></div>';
+      '<p class="panel-note">共 '+items.length+' 条</p></div>';
+    if(!items.length) html+='<div class="panel"><p class="panel-note">还没有符合条件的笔记。在文章里选中文字划线、写批注，或查词收藏，就会自动出现在这里。</p></div>';
     items.forEach(function(it,idx){
       var d=articleOf(it.n); if(!d) return;
       var starred = it.kind==='vocab' ? it.v.starred : it.a.starred;
@@ -1180,10 +1180,10 @@ renderList();
       .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);})
       .filter(function(v){ return !vocabQuery || (v.word+' '+(v.definition||'')).toLowerCase().indexOf(vocabQuery.toLowerCase())>=0; });
     var html='<div class="panel" style="margin-top:0"><h3 style="font-size:20px;font-family:var(--serif)">Vocabulary Collection 词汇库</h3>'+
-      '<p class="empty">查词时点「收藏」加入这里。点任意一条跳回原文语境。</p>'+
+      '<p class="panel-note">查词时点「收藏」加入这里。点任意一条跳回原文语境。</p>'+
       '<div class="nb-tools"><input id="vocabQ" type="search" placeholder="搜索词汇 / 释义" value="'+esc(vocabQuery)+'"></div>'+
-      '<p class="empty">共 '+words.length+' 个</p></div>';
-    if(!words.length) html+='<div class="panel"><p class="empty">还没有收藏的词汇。在文章里选中英文单词，点工具条上的「查词」，再点「收藏」即可。</p></div>';
+      '<p class="panel-note">共 '+words.length+' 个</p></div>';
+    if(!words.length) html+='<div class="panel"><p class="panel-note">还没有收藏的词汇。在文章里选中英文单词，点工具条上的「查词」，再点「收藏」即可。</p></div>';
     words.forEach(function(v,idx){
       var d=articleOf(v.n);
       html+='<div class="nb-item" data-idx="'+idx+'"><div class="nb-meta"><span class="tag">词汇</span>'+
@@ -1213,13 +1213,18 @@ renderList();
   /* ----- dictionary ----- */
   var dictWord='', dictData=null;
   function oxfordUrl(w){ return 'https://www.oxfordlearnersdictionaries.com/definition/english/'+encodeURIComponent(w.toLowerCase().replace(/\s+/g,'-')); }
+  var dictContext='';
   function sentenceOf(quote){
-    var d=DATA[cur]; if(!d) return quote;
-    var t=d.text||'', i=t.toLowerCase().indexOf(quote.toLowerCase());
-    if(i<0) return quote;
+    if(dictContext) return dictContext;
+    return quote;
+  }
+  function captureContext(){
+    dictContext='';
+    if(!pendingSel) return;
+    var t=$('dbody').textContent, i=pendingSel.start;
     var a=Math.max(t.lastIndexOf('.',i),t.lastIndexOf('。',i),t.lastIndexOf('\n',i))+1;
-    var b=t.indexOf('.',i+quote.length); if(b<0) b=Math.min(t.length,i+quote.length+120); else b+=1;
-    return t.slice(a,b).replace(/\s+/g,' ').trim().slice(0,300);
+    var b=t.indexOf('.',pendingSel.end); if(b<0) b=Math.min(t.length,pendingSel.end+120); else b+=1;
+    dictContext=t.slice(a,b).replace(/\s+/g,' ').trim().slice(0,300);
   }
   function showDict(html){ var c=$('dictCard'); c.innerHTML='<button id="dictClose" aria-label="关闭">✕</button>'+html; c.classList.add('show');
     $('dictClose').addEventListener('click',hideDict); }
@@ -1279,6 +1284,7 @@ renderList();
   }
   $('selDictBtn').addEventListener('click',function(){
     if(!pendingSel) return;
+    captureContext();
     var w=pendingSel.quote.trim().replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,'');
     hideSelBar();
     if(!w || !/[A-Za-z]/.test(w)){ showToast('请选择英文单词或短语查词'); return; }
@@ -1305,6 +1311,8 @@ renderList();
     store.recent=store.recent.slice(0,20);
     saveStore(); renderSide(d);
   };
+  var _renderComplete=renderComplete;
+  renderComplete=function(d){ _renderComplete(d); renderSide(d); };
   var _renderNotes=renderNotes;
   renderNotes=function(d){ _renderNotes(d); renderSide(d); };
   renderDashboard();
