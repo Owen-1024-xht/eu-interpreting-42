@@ -77,7 +77,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #q::placeholder{color:var(--faint)}
 #clear{border:0;background:var(--blue-soft);color:var(--muted);font-size:13px;
   width:28px;height:28px;min-height:28px;border-radius:50%;padding:0;display:none;flex:none}
-.chips{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.navrow{display:flex;align-items:center;gap:10px;margin-top:11px}
+.navlabel{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--faint)}
+.statusrow{border-top:1px solid var(--line);padding-top:10px}
+.chips{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  background:var(--zh-bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.chips::-webkit-scrollbar{display:none}
+#filterChips .chip{flex:none;white-space:nowrap;border:0;background:transparent;
+  padding:5px 14px;font-size:13.5px}
+#filterChips .chip.on{background:var(--card);color:var(--blue);
+  box-shadow:0 1px 4px rgba(14,33,69,.16)}
+.chip-count{font-weight:600;opacity:.72;font-size:12.5px;margin-left:5px;
+  font-variant-numeric:tabular-nums}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--muted);
   border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;
   transition:border-color .15s,color .15s,background .15s}
@@ -199,7 +210,14 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.8;margin-top:40px;text-
   .hero{padding:24px 20px 20px;border-radius:18px}
   .hero .stars{width:130px;height:130px;right:-30px;top:-30px;opacity:.75}
   .stat+.stat{padding-left:12px}
-  .toolbar{margin:12px -12px 0;padding:10px 12px}
+  .toolbar{margin:10px -12px 0;padding:8px 12px}
+  .navlabel{display:none}
+  .navrow{margin-top:8px;gap:0}
+  .statusrow{padding-top:8px}
+  #q{height:42px}
+  .boardtabs{gap:6px}
+  .boardtab{padding:6px 11px;font-size:13px}
+  #filterChips .chip{padding:4px 11px;font-size:13px}
   .backbar{margin:0 -12px;padding:10px 12px}
   .row{padding:14px 13px 12px;gap:11px}
   .num{width:34px;height:34px;font-size:15px}
@@ -373,7 +391,10 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.8;margin-top:40px;text-
 @media(max-width:640px){.dash{grid-template-columns:repeat(2,1fr)}.entryrow{grid-template-columns:1fr}}
 
 /* ---------- catalogue boards (Advanced / 同传 / 待分类) ---------- */
-.boardtabs{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.boardtabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding-bottom:2px}
+.boardtabs::-webkit-scrollbar{display:none}
+.boardtab{flex:none;white-space:nowrap}
 .boardtab{border:1.5px solid var(--line);background:var(--card);color:var(--muted);
   border-radius:12px;padding:7px 14px;font-size:14px;font-weight:700;
   transition:border-color .15s,color .15s,background .15s}
@@ -411,23 +432,25 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.8;margin-top:40px;text-
       <div class="stats">
         <div class="stat"><b id="statAll">187</b><span>全部篇目</span></div>
         <div class="stat"><b><em id="statHeard">0</em></b><span>已听</span></div>
-        <div class="stat"><b id="statUnheard">75</b><span>待听（全文）</span></div>
+        <div class="stat"><b id="statUnheard">75</b><span>待听（站内）</span></div>
       </div>
     </header>
     <div class="toolbar">
       <div class="searchrow">
         <div class="searchbox">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="搜标题 / 编号 / 术语 / 正文（全站，中英文均可）" autocomplete="off">
+          <input id="q" type="search" placeholder="搜标题 / 编号 / 术语 / 正文" autocomplete="off">
           <button id="clear" aria-label="清空搜索">✕</button>
         </div>
       </div>
-      <div class="boardtabs" id="boardTabs" role="tablist" aria-label="板块切换"></div>
-      <div class="chips" id="filterChips">
-        <button class="chip on" data-f="all">全部 61</button>
-        <button class="chip" data-f="heard">已听 0</button>
-        <button class="chip" data-f="unheard">待听 61</button>
-      </div>
+      <div class="navrow"><span class="navlabel">板块</span>
+        <div class="boardtabs" id="boardTabs" role="tablist" aria-label="板块切换"></div></div>
+      <div class="navrow statusrow" id="statusRow"><span class="navlabel">状态</span>
+        <div class="chips" id="filterChips">
+          <button class="chip on" data-f="all">全部</button>
+          <button class="chip" data-f="heard">已听</button>
+          <button class="chip" data-f="unheard">待听</button>
+        </div></div>
     </div>
     <p id="count"></p>
     <div id="list"></div>
@@ -518,12 +541,12 @@ function snippet(text, q){
 var CATALOG = [{"p":53,"no":54,"zh":"","en":"Lockdown的利弊","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487132&idx=1&sn=573eb8d343414c1f6d8b587417e20896&chksm=ea8a8918ddfd000ee7a1c021c621e0b7140d1d4b151f78ece5705d44d127ce3e61938663c3de#rd","eu":""},{"p":54,"no":55,"zh":"马萨葡萄园岛的污水处理难题","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487167&idx=1&sn=ba790cb57b94db72ab0d1d7baeaa1a37&chksm=ea8a893bddfd002d30ba7b0dd5da9e8dd6b723ee737fdad4faec579111c44988af7545e12b43#rd","eu":""},{"p":56,"no":57,"zh":"领带的起源","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487258&idx=1&sn=3a6ee6a5c1890a9245e3ac3a9a6fce27&chksm=ea8a889eddfd0188b6105efae3e73467511dfc8505f4e024bb62652f6b7d9f12416a54803615#rd","eu":""},{"p":57,"no":58,"zh":"三十年战争","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487301&idx=1&sn=f1973fab3f4bc92b92f4ff9eb49992ba&chksm=ea8a88c1ddfd01d70dca02c981554c37064ea8b8402ef8e6a62636e3ebf60c48774d5e6266fc#rd","eu":""},{"p":59,"no":60,"zh":"全球人口下降，利大于弊还是弊大于利？","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487404&idx=1&sn=5cc69994090d4369fa1b8c114755fee6&chksm=ea8a8828ddfd013e3a3874b82ae956a7e1d8b4247d3976b460205b4452a4e407a051759a1af1#rd","eu":""},{"p":60,"no":61,"zh":"与世隔绝的冰岛","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487418&idx=1&sn=7209bc448ad0d2748a3ff3ec4eb15c9f&chksm=ea8a883eddfd0128e3c95030eda7e7bd731b6e623408e4612a828ad0f331f0e607c143142046#rd","eu":""},{"p":61,"no":62,"zh":"欧盟东扩与东西欧人员自由流动","en":"","lv":"Intermediate+","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487435&idx=1&sn=72e6f3c9c4272a69b66b53014f7d258e&chksm=ea8a884fddfd01599d848d14ec3f9037026ae30c7bbf06dbca044986820edfa7864acbb6a1b6#rd","eu":""},{"p":63,"no":64,"zh":"当心！浣熊出没！","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487534&idx=1&sn=ad1c66c47e62c704b32b212b2c78db3c&chksm=ea8a97aaddfd1ebc318827c03899b1576773510c131ba0ebdfdba8803b96c01dbc9914f69aff#rd","eu":""},{"p":64,"no":65,"zh":"北极之争","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487552&idx=1&sn=ed88732d7669b25d001d2aa3d174da54&chksm=ea8a97c4ddfd1ed27ab7946ec981a126557cd00d54f6184efdab7e1925dbcd495ebeba2734ad#rd","eu":""},{"p":66,"no":67,"zh":"自定义工位到底意味着什么？","en":"Back to the office","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487615&idx=1&sn=8531fb1209515e7e0d8f0d8f8238c858&chksm=ea8a97fbddfd1eed8272c66b4422c8ff78234fa6eb811338e2712bcd8a496e53624b6984c7cf#rd","eu":""},{"p":70,"no":71,"zh":"四天工作制","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487675&idx=1&sn=c9e3a098ab97dbf0e9609a4995f38a3d&chksm=ea8a973fddfd1e29c36aa60b13ee80a776f21710daa807e1fc5ca71db35a11e940b12d53b1dc#rd","eu":""},{"p":71,"no":72,"zh":"圣布里吉德节——爱尔兰第一个以女性命名的假日","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487713&idx=1&sn=11ece1afa56cb43ef00e845b91724320&chksm=ea8a9765ddfd1e7350006c26d18ad2b3ccc732a5ab50f3156861129a3143e5a589ac2905f05d#rd","eu":""},{"p":72,"no":73,"zh":"爱尔兰语——绝迹还是繁荣？","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487743&idx=1&sn=7bca161a4ea6a4ace560f4a8438cb7e8&chksm=ea8a977bddfd1e6d1610995bcfc3058e321c60d748f74cf73bb99d01572f413681f040256d92#rd","eu":""},{"p":74,"no":75,"zh":"在今天的美国，怀孕也许是最糟糕的事情","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487787&idx=1&sn=c399b014de58a5136eaf947a95cba0a1&chksm=ea8a96afddfd1fb97a5c803e84c8cc7cda47f1d83410f37becc866f821d4b0c3084d25a4393f#rd","eu":""},{"p":77,"no":77,"zh":"体育界距离同工同酬还有多远？（下）","en":"","lv":"Intermediate (Advanced)","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487848&idx=1&sn=864aac0ac0ae52c1829fba6a8ac09ee9&chksm=ea8a96ecddfd1ffae757a52614dacbfb0e4a1664f126af2c06b85085a1c6b26df9dd010d90b3#rd","eu":""},{"p":79,"no":78,"zh":"拥有大量自然资源，到底是福是祸？ （下）","en":"","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487887&idx=1&sn=8ef7f664a47f98c44de4866582115f24&chksm=ea8a960bddfd1f1d1be91104b303c1b340a8f8a134b6461f72b37bd53568d82f2174756895aa#rd","eu":""},{"p":81,"no":80,"zh":"欧盟特别领域","en":"Outermost Regions","lv":"Intermediate","md":"同传/交传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487928&idx=1&sn=1e0cbbc4a7480f63acff4f29bd33ee4a&chksm=ea8a963cddfd1f2a129635db5459d7f26255a0f76c217b2bd55a6d85472435ab57945ea6dbdd#rd","eu":""},{"p":82,"no":81,"zh":"自闭症竟然和手指长度有关？","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487972&idx=1&sn=027df4c55dd58c3528c1aab8de164ba2&chksm=ea8a9660ddfd1f76db2fc95074187da8d88dd937c317958d53ccd9bc345cd8f1e139affd8627#rd","eu":""},{"p":83,"no":82,"zh":"海洋中的塑料污染","en":"","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247487987&idx=1&sn=4444e1248a1439105cfe7866e7c754d3&chksm=ea8a9677ddfd1f611cfda53147bc28692e7e1a587de57e67c19c607ef03de8f8e1bd9ccc1496#rd","eu":""},{"p":84,"no":83,"zh":"珍惜粮食 人人有责","en":"","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488058&idx=1&sn=1640f36d772f031b0fdd13ad6503418b&chksm=ea8a95beddfd1ca827fe0aa95ddff2f5399aed1dd3f071e56630bbcc8c67d4825acd35078ed6#rd","eu":""},{"p":85,"no":84,"zh":"从君子远庖厨到转基因肉","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488109&idx=1&sn=4f56bbe4cb1ce88bd2e87c9cf556a240&chksm=ea8a95e9ddfd1cff0ebebbe6b16bda802584ef9cc19f82df684c88632a215ed282cf0f1aa225#rd","eu":""},{"p":86,"no":85,"zh":"碳足迹 —— 一场石油公司转嫁责任的骗局","en":"","lv":"Intermediate+","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488338&idx=1&sn=970ed827a6f2c3f04ff6e9cbaec53303&chksm=ea8a94d6ddfd1dc089cfb08f31b03ed6b2157de202f26196d2b2c426ee4b0cace2641cc54c6f#rd","eu":""},{"p":87,"no":86,"zh":"碳信用是缓解旅行内疚的灵丹妙药吗？","en":"","lv":"Intermediate+","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488373&idx=1&sn=f473bb3947b38d6493892a63a7d99a58&chksm=ea8a94f1ddfd1de7d68d855edab437ec7096759131fdc1b5d75e3eb079eccffb6b8585266e09#rd","eu":""},{"p":88,"no":87,"zh":"欧盟共同农业政策（CAP）对发展中国家的影响","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488421&idx=2&sn=1e46f8952d0a18efbc2fe111682912ec&chksm=ea8a9421ddfd1d37601a79e79fad585ad26a151ffbb866912a45907a2574a6dad477dc75e958#rd","eu":""},{"p":90,"no":89,"zh":"为什么心理健康问题愈来愈频发？","en":"","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488446&idx=2&sn=df57d21d8356ed52ce52b11840caf941&chksm=ea8a943addfd1d2cb6d1a2b2d87a63f1c8c274593c98d34fc76e7fa6d72bca2509fe1affb01d#rd","eu":""},{"p":91,"no":90,"zh":"看见红色——颜色对我们的影响","en":"","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488462&idx=1&sn=387284c095e5f6f377ca584d053630eb&chksm=ea8a944addfd1d5c0b8b70f4b29d7db8c2355d7db28b877c1fb62bae660967f08a6bf65fcdc7#rd","eu":""},{"p":92,"no":91,"zh":"绿色和平组织糟糕的财务管理","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488472&idx=1&sn=c76406f31431f99dd5d8d4e0060c3a52&chksm=ea8a945cddfd1d4ad57c3c2955168a97ca6064e58bc542c1b953dcdf5adac0c20dbf097c8430#rd","eu":""},{"p":93,"no":92,"zh":"你是频繁换手机的人吗？","en":"","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488484&idx=1&sn=bf97e3fa8a268de833e12b462bcc23cc&chksm=ea8a9460ddfd1d76def9687d858a43803780debf70b5ddea9a996a5a575c096c477a19d55aa3#rd","eu":""},{"p":94,"no":93,"zh":"书店困境","en":"","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488495&idx=1&sn=7ed4594720433c3ad57dd210c3eaf9bf&chksm=ea8a946bddfd1d7d9e9a6201e6f8ad306cec5b552cce6979f0e38a4e590984cf7041de8d3f7a#rd","eu":""},{"p":95,"no":94,"zh":"邪教都有哪些特征？","en":"","lv":"Intermediate-","md":"交传/同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488542&idx=1&sn=c1467c1621855f27d8d9a2ab0b521544&chksm=ea8a939addfd1a8c4966d1f8fe7557413537e8643648cef36ef0abfe381e6883bce88c9133df#rd","eu":""},{"p":96,"no":95,"zh":"茶是如何成为英国人的日常的？","en":"","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488592&idx=1&sn=56b4978ab406f7236e8c06ba4bc1a109&chksm=ea8a93d4ddfd1ac22b7711a936ef5e042b343ec7229dedcbb2c1a1e546577e6afc9cbd176826#rd","eu":""},{"p":97,"no":96,"zh":"家中教育","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488635&idx=1&sn=1deef3529292290292820ab967d2d0bf&chksm=ea8a93ffddfd1ae9b3ffc7b0881d97cede12ec4f13bed16b5f0601ef57da79cca0f05ac7371d#rd","eu":""},{"p":98,"no":97,"zh":"BLM运动能否推动黑人赔偿计划？","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488662&idx=1&sn=3af24069da20dcf81f433813b29a866e&chksm=ea8a9312ddfd1a0481509544812590a0825f1305eb2afe80807aea88351f8dc8884c003d27bc#rd","eu":""},{"p":99,"no":98,"zh":"回旋镖效应","en":"","lv":"Intermediate","md":"同传/交传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488673&idx=1&sn=372f7a162c9f407495e7bf848bbd8b47&chksm=ea8a9325ddfd1a337273de093894d25011dadc9797bea8c7bcdea02cf612642e19eb1131dabf#rd","eu":""},{"p":100,"no":99,"zh":"农业机器人","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488690&idx=1&sn=890d911133eecfcc2d8197294f84b675&chksm=ea8a9336ddfd1a2001f915a2f38ef16fe24a54619f1c25f67d5c23ce50eb387d0ae9b5a59750#rd","eu":"agribots"},{"p":101,"no":100,"zh":"","en":"Organisational behaviour","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488699&idx=1&sn=a22d9e86991ac2e55ffddd827c0443c0&chksm=ea8a933fddfd1a2933c3c3e4dfaaac9c2056f4e97091c24dc861c2695affca4a42afe6db3b5c#rd","eu":"organisational-behaviour"},{"p":102,"no":101,"zh":"从世界厕所日谈全球卫生危机","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488732&idx=1&sn=61ceb7a134d61a42ab12036010991404&chksm=ea8a9358ddfd1a4e2550e4af2dce493bf672c3750db555bbeb0ef6dd8b14568b63bb9afd603b#rd","eu":"global-sanitation-crisis"},{"p":103,"no":102,"zh":"救救鲸鱼！","en":"","lv":"Advanced","md":"同传/交传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488746&idx=1&sn=60bbac5e122cca3b0f69aa115f1a3d36&chksm=ea8a936eddfd1a787ad30296bc8d5ab12fdc86deae7ab18a468352e0ab289d50c311cb0fa51a#rd","eu":"save-our-whales"},{"p":104,"no":103,"zh":"为什么英国要改善自行车基础设施？","en":"","lv":"Intermediate","md":"同传/交传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488783&idx=1&sn=71b58d23e3de63ead3f278813906dc08&chksm=ea8a928bddfd1b9dc265356d07afa55300bf584fe818b22a299386d7353ff36389ba55f40de5#rd","eu":"why-cycling-infrastructure-should-be-improved-uk"},{"p":105,"no":104,"zh":"电鱼","en":"","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488810&idx=1&sn=e58dbef05ebe581a87bd04c810a61efa&chksm=ea8a92aeddfd1bb8ddae78bd5044851d12cdf774b43f0bbf0a3eea24a43758891b22d0f1a577#rd","eu":"electrofishing-saviour-sea-or-fracking-our-oceans"},{"p":106,"no":105,"zh":"巧克力对环境的影响（上）","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488840&idx=1&sn=c3f6eb5098e46ec18ad7bc18f2a913cf&chksm=ea8a92ccddfd1bdad413d9892bdd515c2e58a66ac47d541b59cf8885942c36095c761c231dd0#rd","eu":"environmental-impact-chocolate"},{"p":107,"no":105,"zh":"巧克力对环境的影响（下）","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247488863&idx=1&sn=086def2a1ad91aea2ec3d78c19125604&chksm=ea8a92dbddfd1bcd9881b0c592b10c3502dfaf611ec9487531a716dae49bde9cf2044f84425b#rd","eu":"environmental-impact-chocolate"},{"p":113,"no":111,"zh":"冷水游泳的利与弊","en":"","lv":"Intermediate","md":"同传/交传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489116&idx=1&sn=4990ddd0f38605e94720c5ae28424afe&chksm=ea8a91d8ddfd18ce101902b93cef4c9e4d581eb84b5fd57724094757e03934e19a0ad9db68b7#rd","eu":"cold-water-swimming"},{"p":116,"no":114,"zh":"从词源学角度向“荡妇羞辱”say No！","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489169&idx=1&sn=66563ed51474e7171cf63f5838e36f59&chksm=ea8a9115ddfd1803968f7b13cc94e70994a249d4871c6df31641f46fd6173c756c41f4b6fad2#rd","eu":"etymology-word-slut"},{"p":117,"no":115,"zh":"","en":"Hi, Barbie!","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489186&idx=1&sn=d4657388dcefd0eff12e4d7eedcb2a93&chksm=ea8a9126ddfd18308ff48a0087e51637a881cd67eb7841232ef69e7d37c4c036032733edee4e#rd","eu":"barbie-film"},{"p":118,"no":116,"zh":"电车真的环保吗？","en":"","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489204&idx=1&sn=afaacddc1df681302a73d8b87e556137&chksm=ea8a9130ddfd182655abeefd8a9b9fa79b132b05d1a1a0370a91135c53c8cdb800f678746b97#rd","eu":"are-electric-cars-environmentally-friendly"},{"p":120,"no":118,"zh":"精酿啤酒","en":"","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489245&idx=1&sn=bc30fa72007e39d779b1e73ab8dc2880&chksm=ea8a9159ddfd184fbdeac0066d8186284a45e822221d5888ad2c312d6082e73a947ff1f70f2d#rd","eu":"craft-beers"},{"p":121,"no":119,"zh":"正发生","en":"Safe versus unsafe abortions","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489281&idx=1&sn=b5d9d378df040daa8205ae150affaa09&chksm=ea8a9085ddfd199367d016e8f146eee8594f546199ed3a3cf6c9b6b192546e4278c1049a5713#rd","eu":"abortions"},{"p":122,"no":120,"zh":"锂电池真的是清洁能源的未来吗？","en":"The Lithium Paradox","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489320&idx=1&sn=12440a51e0f6f6222c1979193a952a12&chksm=ea8a90acddfd19ba79f10d2bb652e4976917c82369a978ee0b59f5fc1346933a932363e10c32#rd","eu":"lithium-paradox"},{"p":123,"no":121,"zh":"气候变化对图瓦卢的影响","en":"","lv":"Intermediate-","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489348&idx=1&sn=dc81b9934795f639d09651528fac7008&chksm=ea8a90c0ddfd19d66e49caaf8bdd7dcfe7160f4a945ecb902ac15005419f0e4221c0e9701b61#rd","eu":"effects-climate-change-tuvalu"},{"p":124,"no":122,"zh":"囤积症","en":"Hoarding Disorder","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489362&idx=1&sn=989a5b9cecc7ded078ebcc136f8c8e29&chksm=ea8a90d6ddfd19c0a48d4f6e9b1930b20025f6a53429abd6349d2999c2a0f40e0f3db4157d31#rd","eu":"hoarding-disorder"},{"p":127,"no":125,"zh":"水污染","en":"Water Pollution","lv":"Intermediate-","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489454&idx=2&sn=cac31fa7de5c381f7771e522c4258843&chksm=ea8a902addfd193ce4879e2f6b38ecacaec0fb26b1db88ebed9b8962e006e83064786a53c623#rd","eu":"water-pollution"},{"p":129,"no":127,"zh":"2024","en":"The Year of the Croissant?","lv":"Intermediate-","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489500&idx=1&sn=34f2f8543b51435767594ec8863ee70d&chksm=ea8a9058ddfd194e5e61c7a11b7413c47b1293e2ac076f143351666a5dcf4fe55e4946be807d#rd","eu":"2024-year-croissant"},{"p":132,"no":130,"zh":"巴黎奥运会一年后，塞纳河如何了？","en":"","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489704&idx=1&sn=8623d39ce8515ca0cbc3530270b9dbe3&chksm=ea8a9f2cddfd163a9aeb73f2141d9b3a6f43cd150546a044275779df47aae7cf9713edef2cff#rd","eu":"raphaels-speech"},{"p":133,"no":131,"zh":"新加坡小贩中心面临的挑战","en":"Hawker Centres in Singapore","lv":"Intermediate-","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489734&idx=1&sn=0d7aa5bbd5be9b200dc3a8ad85ba490e&chksm=ea8a9f42ddfd1654682d64e00d50f51e30d7890b2921882a6172277577f17336d8983645532f#rd","eu":"hawker-centres-singapore"},{"p":136,"no":134,"zh":"英国的语言教育现状","en":"Language Education in the UK","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489779&idx=1&sn=84a28e55c6cbd9ba8fe114da2912a59c&chksm=ea8a9f77ddfd1661c2017d51cc315db0e9f26c19300adcee84bfbe28f9292c3f8ac122ede5e9#rd","eu":"language-education-united-kingdom"},{"p":137,"no":135,"zh":"葡萄牙足球文化","en":"Portuguese football culture","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489811&idx=1&sn=d457503556a67c47aa8a6a3b69f33818&chksm=ea8a9e97ddfd1781fb5c7373d174fb99099c77f91dcff5dcf9a443e9f649b43a4ebbbdd8bfab#rd","eu":"portuguese-football-culture"},{"p":138,"no":136,"zh":"为什么捕鱼比捕鲸更容易接受？","en":"Whaling and fishing","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489853&idx=1&sn=6ad6618232a079ce4863416b4e827c6e&chksm=ea8a9eb9ddfd17af760e114f572940be619d3f97e56f2a2642bad846fa749e8321953de86e1d#rd","eu":"whaling-and-fishing"},{"p":139,"no":137,"zh":"从口音偏见谈语言的目的","en":"Accent Bias and Prejudice","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489864&idx=1&sn=09ed540c08f3c88c3f6be0497a2ba3e6&chksm=ea8a9eccddfd17dae2c42135bd3e4fd0a399877ba29718003c76989563c3ce902d60568dbb11#rd","eu":"accent-bias-and-prejudice"},{"p":140,"no":138,"zh":"面对全球变暖，地下城会是一种好方案吗？","en":"Underground cities","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489884&idx=1&sn=8ccc8dae2ad5b64ff766516f525529fd&chksm=ea8a9ed8ddfd17ce8de711e079a37f35d250f134f69bb975613c7eeffab138a9062002212202#rd","eu":"underground-cities"},{"p":141,"no":139,"zh":"后疫情时代的“无承诺式关系”","en":"Situationships","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247489893&idx=1&sn=c5acafeaf46aa6c847487ba1bc19fcb2&chksm=ea8a9ee1ddfd17f7853a249a0676b634056c951048c6af7d1048198d9258020e952db0432eeb#rd","eu":"situationships"},{"p":153,"no":151,"zh":"为什么年轻人不怎么喝酒了？","en":"The rise of 'sober curiosity’","lv":"Intermediate","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490205&idx=1&sn=8421725c39359dca5310ae870bf2a279&chksm=ea8a9d19ddfd140f4f4c5c7637adef99daec1dabd9ba4503f26d11ff3d07e58b9e31bf7053e2#rd","eu":"rise-sober-curiosity"},{"p":154,"no":153,"zh":"我的世界里竟然有座未经审查图书馆？","en":"The Uncensored Library","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490225&idx=1&sn=00597bc6b2eeac1e6465a8cc763a0684&chksm=ea8a9d35ddfd1423a0a4f517d94740f87f3fbca8f5a7a29a0c355ae420dd19a601640d1b2c8e#rd","eu":"uncensored-library"},{"p":155,"no":154,"zh":"8D魔幻城市重庆","en":"The most confusing city in the world","lv":"Advanced","md":"未注明","b":"todo","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490235&idx=1&sn=44e998e4326928fd0c63111aacca66fa&chksm=ea8a9d3fddfd1429648be0027ed410dfc4e6b9a2d622151d28ee9237fb13cd2f46efd6ff9a09#rd","eu":"most-confusing-city-world"},{"p":159,"no":158,"zh":"旅游税","en":"Tourist tax","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490319&idx=1&sn=51f7d952e39e4f7b8a36d317cccbad15&chksm=ea8a9c8bddfd159d05a86e368325ff76e3c22bd7b0308e8665c2a78fcb7c9cddd752b20fa9d7#rd","eu":"tourist-tax"},{"p":160,"no":159,"zh":"竹子","en":"Bamboo","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490328&idx=1&sn=c4b8979c92f0b7b36c0651fd558170cd&chksm=ea8a9c9cddfd158a06e5f8f30a5478b824dbe30683e4178e474b79478c30fec37c479b1f4834#rd","eu":"bamboo-0"},{"p":162,"no":161,"zh":"卡文了怎么办？","en":"Writer's block","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490393&idx=1&sn=e3b15f73d65e3de5b58fde1b93b83cb5&chksm=ea8a9cddddfd15cb27c2e5a7c24e6a53fb9eb138fda79815ac3b204155ecd97726c8867ce106#rd","eu":"writers-block"},{"p":166,"no":165,"zh":"虎鲸不属于水池，虎鲸属于海洋","en":"Orcas in captivity","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490461&idx=1&sn=ead4f166db75fe718be09fbf6d378e9a&chksm=ea8a9c19ddfd150f5615df4039d0546fa235b35b96f665dd1b490f33b7dfbc9d8a5398a8cc66#rd","eu":"orcas-captivity"},{"p":167,"no":166,"zh":"韩国的性别困境","en":"Gender inequality in South Korea","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490470&idx=1&sn=d2fed9757b22e5fd95ff3309e5852807&chksm=ea8a9c22ddfd153429892ee57d5df3845ea8fac6b47b5104a6bbdd1e42792842dae5b22fbf9b#rd","eu":"gender-inequality-south-korea"},{"p":169,"no":168,"zh":"吃一顿烤肉大餐吧！","en":"The roast dinner","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490513&idx=1&sn=2b72c5d91823181c0916b6788b3f1588&chksm=ea8a9c55ddfd15437b8673562e0b12041bf3d601baac9d31d46abf2cd9415652495fdc274d63#rd","eu":"roast-dinner"},{"p":170,"no":169,"zh":"出生顺序真的会决定性格吗？","en":"The influence of birth order on your personality","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490534&idx=1&sn=b598513711c666b391b380e0dcd73eef&chksm=ea8a9c62ddfd15745bc63ab4b534d8c8da327beb94b67748128cc0e1943f89cf6ac4c3cc1a04#rd","eu":"influence-birth-order-your-personality"},{"p":171,"no":170,"zh":"发作性睡病","en":"Narcolepsy","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490543&idx=1&sn=87e870340817eb2c8cf98606c486e2f8&chksm=ea8a9c6bddfd157d3979781dbd9d4ba1a3782a0080f6de6412d3b129626805042c29444f27be#rd","eu":"narcolepsy"},{"p":172,"no":171,"zh":"以屏息为生的人：自由潜水员与日本海女","en":"Freediving and the ama divers of Japan","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490552&idx=1&sn=d76824903d4e4631e3b17118a94cdd90&chksm=ea8a9c7cddfd156afa87d4ca9b9972285e517411062afb98cbb372ca14e8c1a344cc7a083a74#rd","eu":"freediving-and-ama-divers-japan"},{"p":173,"no":172,"zh":"英国国旗的历史与争议","en":"The Union Jack","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490561&idx=1&sn=da2a7c1fbe631e789c8564e26d860645&chksm=ea8a9b85ddfd12937d1e9dc4d853e1fed879a45a5cbf494a42cc95bf062c60f4189812e0757d#rd","eu":"union-jack"},{"p":175,"no":174,"zh":"贻贝：不仅是食物，更是生态监测器","en":"Mussels","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490602&idx=1&sn=d50126688c60f47584933e8444fa99ab&chksm=ea8a9baeddfd12b8d50e4c5eb1e7ff4aa5cbae324efd4630bab23f9ff53e36065c955a498311#rd","eu":"mussels"},{"p":176,"no":175,"zh":"住城市还是住乡村？","en":"Country vs city living","lv":"Intermediate","md":"同传/交传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490611&idx=1&sn=59f78ab50676fd43b2940541def8dbe6&chksm=ea8a9bb7ddfd12a1632c25769704aaafd1204935d5c1db964f5900548582b3cf358b350ed843#rd","eu":"country-vs-city-living"},{"p":179,"no":178,"zh":"为何《混沌少年时》值得一看？","en":"Adolescence series","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490638&idx=1&sn=6d3b6591734f3abd708caab0d4edef10&chksm=ea8a9bcaddfd12dc6057ca5afdf9ebc13eab60ddd53b856a91e68835b29bdb9c12cc91445306#rd","eu":"adolescence-series"},{"p":180,"no":179,"zh":"不想退休的人，不想工作的人","en":"Hard work","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490647&idx=1&sn=529041d7ed61fb4df22b810fb54c417f&chksm=ea8a9bd3ddfd12c55792f7fe4d5281707e0e8168ba8e5c5d5515077fa8ab1df12d9dc2ee2ea8#rd","eu":"hard-work"},{"p":182,"no":181,"zh":"我们为何爱看真实犯罪故事？","en":"Why do we watch true crime?","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490681&idx=1&sn=4dd1c42cc767f44be588c5c653869d75&chksm=ea8a9bfdddfd12ebe8151aac69f65ef725e38b3d28d8f445109d6dddd60d5243018b224f92e9#rd","eu":"why-do-we-watch-true-crime"},{"p":183,"no":182,"zh":"缺碘","en":"Iodine deficiency","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490690&idx=1&sn=c2246b3c973b0348dcdda78a03b6e375&chksm=ea8a9b06ddfd1210dbec51b68c4b3478f3b5cf5df980640ee58171565ccb743f0ba8fc0fb67c#rd","eu":"iodine-deficiency"},{"p":184,"no":183,"zh":"从博弈论的角度看欧盟历史","en":"Game theory and European history","lv":"Advanced","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490699&idx=1&sn=02174653da31a6bb4950b661e2150acf&chksm=ea8a9b0fddfd121903178ffa2dadf72aa1edfa7c850ba5b1abd0599f105f677dd50172d4a8ff#rd","eu":"game-theory-and-european-history"},{"p":185,"no":184,"zh":"自愿与世隔绝的未接触部落","en":"Uncontacted tribes","lv":"Intermediate","md":"同传","b":"simul","wx":"http://mp.weixin.qq.com/s?__biz=MzI2NjU4ODkwNw==&mid=2247490709&idx=1&sn=4d5d0932dfddfe1a99eb52f2aacf084a&chksm=ea8a9b11ddfd1207cada1ec2ce11215166baa3151920513c2739fb69c7eac7683a2071da7866#rd","eu":"uncontacted-tribes"}];
 var BOARDS = [
   {id:'inter', label:'Intermediate 交传', head:'Intermediate 交传',
-   desc:'上方为站内全文（双语对照 + 术语 + 背景 + 结构），可划线批注、标记已听；下方为公众号目录新增条目，正文待补。'},
+   desc:'站内篇目（双语对照 + 术语 + 背景 + 结构），可划线批注、标记已听；黄色「待补」为公开库查不到、尚无正文的篇目。'},
   {id:'adv', label:'Advanced 交传', head:'Advanced 交传',
    desc:'Advanced 交传全文已补齐（双语对照 + 术语 + 背景 + 结构），可划线批注、标记已听；每篇文首附公众号原文与欧盟官网链接。'},
-  {id:'simul', label:'同传', head:'同传（目录）',
-   desc:'公众号标注同传（含同传/交传双模式）的素材目录，卡片标注各自级别，正文待补。'},
-  {id:'todo', label:'待分类', head:'待分类（目录）',
+  {id:'simul', label:'同传', head:'同传',
+   desc:'公众号标注同传（含同传/交传双模式）的素材：站内全文可直接练习，目录条目正文待补，卡片标注各自级别。'},
+  {id:'todo', label:'待分类', head:'待分类',
    desc:'公众号未注明交传/同传模式的 Intermediate 及以上素材，卡片标注级别，模式待确认，正文待补。'}
 ];
 var board = 'inter';
@@ -537,9 +560,18 @@ function boardCount(id){
 }
 function siteTotals(){
   var full = DATA.length, catalog = CATALOG.length;
-  var advFull = fullOf('adv').length, interFull = full - advFull;
+  var pending = DATA.filter(function(d){ return d.pending; }).length;
   return {total: full + catalog, full: full, catalog: catalog,
-          advFull: advFull, interFull: interFull};
+          pending: pending, body: full - pending};
+}
+function boardStats(id){
+  var rows = fullOf(id);
+  var heard = rows.filter(isDone).length;
+  var catalog = CATALOG.filter(function(e){ return e.b === id; }).length;
+  var pending = rows.filter(function(d){ return d.pending; }).length;
+  return {rows: rows.length, body: rows.length - pending, pending: pending,
+          catalog: catalog, total: rows.length + catalog,
+          heard: heard, unheard: rows.length - heard};
 }
 function boardLabel(id){
   for(var i=0;i<BOARDS.length;i++) if(BOARDS[i].id===id) return BOARDS[i].label;
@@ -554,10 +586,13 @@ function renderBoardTabs(){
   Array.prototype.forEach.call($('boardTabs').querySelectorAll('.boardtab'), function(el){
     el.addEventListener('click', function(){
       board = el.getAttribute('data-board');
+      filter = 'all';
+      Array.prototype.forEach.call(document.querySelectorAll('#filterChips .chip'),
+        function(x){ x.classList.toggle('on', x.getAttribute('data-f') === 'all'); });
       renderBoardTabs(); renderList();
     });
   });
-  $('filterChips').style.display = fullOf(board).length ? '' : 'none';
+  $('statusRow').style.display = fullOf(board).length ? '' : 'none';
 }
 function catalogCard(e, q, showBoard){
   var title = e.zh || e.en, sub = e.zh ? e.en : '';
@@ -599,7 +634,7 @@ function renderList(){
     $('count').textContent = '全站找到 ' + (rows.length + cats.length) + ' 篇含「' + q + '」' +
       '（全文 ' + rows.length + ' · 目录 ' + cats.length + '）';
     if(!rows.length && !cats.length){
-      $('list').innerHTML = '<div class="panel-note">没有找到含「' + esc(q) + '」的篇目。<br>换个词试试，或清空搜索看全部板块。</div>';
+      $('list').innerHTML = '<div class="empty">没有找到含「' + esc(q) + '」的篇目。<br>换个词试试，或清空搜索看全部板块。</div>';
       return;
     }
     var html = '';
@@ -618,15 +653,21 @@ function renderList(){
       return true;
     });
     var list = CATALOG.filter(function(e){ return e.b === board; });
-    $('count').textContent = b.label + '共 ' + (fullOf(board).length + list.length) + ' 篇' +
-      (fullOf(board).length ? '（站内全文 ' + fullOf(board).length + '，已听/待听按全文计算' +
-        (list.length ? '；目录待补 ' + list.length : '') + '）'
-        : '（目录，正文待补，不计入已听进度）');
+    var bs = boardStats(board);
+    $('count').textContent = filter === 'heard' ? b.label + ' · 已听 ' + fullRows.length + ' 篇'
+      : filter === 'unheard' ? b.label + ' · 待听 ' + fullRows.length + ' 篇' +
+          (list.length ? '（仅站内篇目，目录待补不计）' : '')
+      : b.label + '共 ' + bs.total + ' 篇（' +
+          [bs.body ? '全文 ' + bs.body : '', bs.pending ? '待补 ' + bs.pending : '',
+           list.length ? '目录待补 ' + list.length : ''].filter(Boolean).join(' + ') + '）';
     var bh = boardHead(b) + fullRows.map(dataRow).join('');
     if(filter === 'all' && list.length)
       bh += list.map(function(e){ return catalogCard(e, '', false); }).join('');
-    if(!fullRows.length && !list.length)
-      bh += '<div class="panel-note">这一栏暂时没有篇目。</div>';
+    if(!fullRows.length && (filter !== 'all' || !list.length))
+      bh += '<div class="empty">' + (filter === 'heard'
+        ? '这一板块还没有已听的篇目。<br>听完一篇后，在文章结尾点「完成」，它就会归到这里。'
+        : filter === 'unheard' ? '这一板块的站内篇目全部听完了。<br>可以去「已听」复习划线和批注。'
+        : '这一栏暂时没有篇目。') + '</div>';
     $('list').innerHTML = bh;
     bindDataRows();
     return;
@@ -637,15 +678,16 @@ function renderList(){
     return true;
   });
   var extra = CATALOG.filter(function(e){ return e.b === 'inter'; });
-  $('count').textContent = (filter==='heard' ? '已听 ' + rows2.length + ' 篇（站内全文）'
-    : filter==='unheard' ? '待听 ' + rows2.length + ' 篇（站内全文）'
-    : 'Intermediate 交传共 ' + (fullOf('inter').length + extra.length) + ' 篇（站内全文 ' + fullOf('inter').length +
-      ' + 目录新增 ' + extra.length + '）');
+  var is2 = boardStats('inter');
+  $('count').textContent = (filter==='heard' ? 'Intermediate 交传 · 已听 ' + rows2.length + ' 篇'
+    : filter==='unheard' ? 'Intermediate 交传 · 待听 ' + rows2.length + ' 篇（含待补 ' + is2.pending + '）'
+    : 'Intermediate 交传共 ' + is2.total + ' 篇（全文 ' + is2.body + ' + 待补 ' + is2.pending +
+      (extra.length ? ' + 目录新增 ' + extra.length : '') + '）');
   if(!rows2.length){
     var msg = filter==='heard'
       ? '还没有已听的篇目。<br>听完一篇后，在文章结尾点「完成」，它就会归到这里。'
-      : '全部听完了。<br>站内全文都已归入「已听」，可以去那里复习划线和批注。';
-    $('list').innerHTML = '<div class="panel-note">' + msg + '</div>';
+      : '全部听完了。<br>站内篇目都已归入「已听」，可以去那里复习划线和批注。';
+    $('list').innerHTML = boardHead(BOARDS[0]) + '<div class="empty">' + msg + '</div>';
     return;
   }
   var html2 = boardHead(BOARDS[0]) + rows2.map(dataRow).join('');
@@ -782,9 +824,9 @@ $('q').addEventListener('input', function(){
 $('clear').addEventListener('click', function(){
   $('q').value = ''; query = ''; this.style.display = 'none'; renderList(); $('q').focus();
 });
-Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+Array.prototype.forEach.call(document.querySelectorAll('#filterChips .chip'), function(c){
   c.addEventListener('click', function(){
-    document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+    document.querySelectorAll('#filterChips .chip').forEach(function(x){ x.classList.remove('on'); });
     c.classList.add('on'); filter = c.getAttribute('data-f'); renderList();
   });
 });
@@ -813,14 +855,19 @@ function metaText(d){
 function updateCounts(){
   var t = siteTotals();
   var heard = DATA.filter(isDone).length, un = t.full - heard;
-  var set = function(f, txt){ var el = document.querySelector('[data-f="' + f + '"]'); if(el) el.textContent = txt; };
-  set('all', '全部全文 ' + t.full); set('heard', '已听 ' + heard); set('unheard', '待听（全文） ' + un);
+  var bs = boardStats(board);
+  var set = function(f, label, n){
+    var el = document.querySelector('#filterChips [data-f="' + f + '"]');
+    if(el) el.innerHTML = label + '<span class="chip-count">' + n + '</span>'; };
+  set('all', bs.catalog ? '全部·含目录' : '全部', bs.total);
+  set('heard', '已听', bs.heard);
+  set('unheard', '待听', bs.unheard);
   if($('statAll')) $('statAll').textContent = t.total;
   if($('statHeard')) $('statHeard').textContent = heard;
   if($('statUnheard')) $('statUnheard').textContent = un;
   if($('heroTitle')) $('heroTitle').textContent = '口译练习 ' + t.total + ' 篇';
   if($('heroSub')) $('heroSub').textContent =
-    '全文 ' + t.full + ' 篇：双语对照 + 术语表（★ 官网官方术语）+ 拓展术语 + 背景 + 结构，英文多为自动转写或引自公众号 Transcript，非官方文稿。' +
+    '站内 ' + t.full + ' 篇（全文 ' + t.body + ' + 待补 ' + t.pending + '）：双语对照 + 术语表（★ 官网官方术语）+ 拓展术语 + 背景 + 结构，英文多为自动转写或引自公众号 Transcript，非官方文稿。' +
     (t.catalog ? '另有目录待补 ' + t.catalog + ' 篇（来源：微信公众号「精听口译素材」合集，仅 Intermediate 及以上），点卡片可跳公众号原文与欧盟官网。' : '目录条目已全部补成全文。');
 }
 var toastTimer = null;
@@ -1184,12 +1231,12 @@ renderList();
 
   function renderDashboard(){
     var t=siteTotals(), total=t.total, done=DATA.filter(isDone).length;
-    var rate=t.full?Math.round(done/t.full*100):0;
+    var rate=t.body?Math.round(done/t.body*100):0;
     var recent=(store.recent||[]).filter(function(r){return articleOf(r.n);});
     var cont=recent[0];
     var acts=allNotes().slice(0,5);
     var html='<div class="dash">'+
-      '<div class="card"><b>'+total+'</b><span>文章总数（全文 '+t.full+' + 目录 '+t.catalog+'）</span></div>'+
+      '<div class="card"><b>'+total+'</b><span>文章总数（站内 '+t.full+' + 目录 '+t.catalog+'）</span></div>'+
       '<div class="card"><b>'+done+'</b><span>已完成</span></div>'+
       '<div class="card"><b>'+rate+'%</b><span>完成率（按全文）</span></div>'+
       '<div class="card"><b>'+noteCount()+'</b><span>笔记总数（划线+批注+词汇）</span></div></div>';
